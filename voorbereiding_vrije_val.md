@@ -85,7 +85,7 @@ Verwachting: de spreiding komt nu niet meer van de timer (µs), maar van **hoe j
 | **Meerdere h-waarden (≥ 6), van ≈ 0,20 tot ≈ 1,0 m** | Nodig om v₀ en g los van elkaar te fitten. Een groot bereik in t geeft een nauwkeurigere helling. Het bereik hangt af van het statief. |
 | **≥ 10 vallen per h** | Middelen reduceert de toevallige fout met √N. Uit de Arduino-test (§4) volgt hoeveel er echt nodig is. |
 | **Vast loslaatpunt** (klem, elektromagneet of vinger tegen een aanslag) | v₀ moet bij alle metingen gelijk zijn, anders klopt het model niet. Houd het loslaatpunt dicht boven de START-sensor (een paar cm), dan is v₀ klein. |
-| **Bovenste sensor vast, onderste sensor verschuiven** | Zo blijft v₀ bij elke h hetzelfde. |
+| **Balk met magneet en bovenste sensor samen verschuiven, onderste sensor vast bij de grond** | Loslaatpunt en bovenste sensor bewegen samen, dus s₀ en v₀ blijven bij elke h hetzelfde. |
 | **h meten met een meetlat, op 1 mm nauwkeurig**, hart op hart tussen de stralen | δh/h = 0,1 % bij 1 m. Grotere h geeft een relatief kleinere fout. |
 | **Stalen kogel** | Luchtweerstand ≲ 0,1 % (zie §2). |
 | **Volgorde van h-waarden door elkaar** (bijv. 0,5 – 0,2 – 0,9 – …) | Zo vallen langzame drift en vermoeidheid niet samen met h. |
@@ -94,7 +94,7 @@ Verwachting: de spreiding komt nu niet meer van de timer (µs), maar van **hoe j
 
 ## 6. Meetplan (in te vullen in het labjournaal)
 
-**Opstelling:** statief met twee lichtsluizen (START op pin 8, STOP op pin 2), een stalen kogel, een meetlat, een loslaatmechanisme en een vangbak met doek of zand.
+**Opstelling:** statief met twee lichtsluizen (START op pin 2, STOP op pin 4, voeding pin 8), een stalen kogel, een meetlat, een loslaatmechanisme en een vangbak met doek of zand.
 
 **Grootheden en meetinstrumenten**
 
@@ -122,7 +122,7 @@ Verwachting: de spreiding komt nu niet meer van de timer (µs), maar van **hoe j
 1. Statief recht zetten (schietlood). Bovenste sensor vastzetten, loslaatpunt een paar cm erboven.
 2. Code uploaden, seriële monitor sluiten.
 3. Onderste sensor op de gekozen h zetten en h meten tussen de stralen.
-4. `python log_arduino.py --port COMx --h <h> --uh 0.001 --n 10`
+4. `python log_arduino.py --port COMx --h <H_balk> --n 10` en plak de geprinte rijen in `metingen`
 5. Herhaal voor alle h. Alles komt in `metingen.csv`.
 6. Optionele validatie: herhaal één h met een andere kogel (luchtweerstand), of kijk hoe groot de spreiding wordt bij een slordig loslaatpunt.
 
@@ -155,8 +155,8 @@ Verwachting: de spreiding komt nu niet meer van de timer (µs), maar van **hoe j
 | Bestand | Wat |
 |---|---|
 | `freefall/freefall.ino` | Officiële Arduino-code van de cursus |
-| `G_val_ingevuld.ipynb` | **Labjournaal**, ingevuld: voorbereiding, theorie, meetplan, stopwatch-analyse, verwerking en strijdigheid. Bevat een cel met **nepdata** (`GEBRUIK_TESTDATA = True`): zet die op False en vul je eigen metingen in. |
+| `G_val_ingevuld.ipynb` | **Labjournaal**, ingevuld: voorbereiding, theorie, meetplan, stopwatch-analyse, verwerking en strijdigheid. Vul je metingen in onder *Execution*: de vaste afstanden (groen, rood, geel) en de tabel `metingen` met een rij `[H_balk, t]` per val. |
 | `log_arduino.py` | Leest de Arduino uit, schrijft naar `metingen.csv` en print een regel om in de notebook te plakken |
 
-### ⚠️ Bedrading
-De code start de tijd op **pin 8** en stopt op **pin 2**. Volgens het commentaar in de code zit de bovenste sensor op pin 2, maar dat stamt van de slingerversie. Bij een vrije val moet de sensor die de kogel **als eerste** passeert op **pin 8**. Krijg je tijden van seconden in plaats van tienden van seconden? Dan zijn ze omgewisseld.
+### Bedrading
+`freefall.ino` (versie van Boris op GitHub): **START = pin 2, STOP = pin 4, voeding = pin 8**. Deze werkt in de opstelling.
