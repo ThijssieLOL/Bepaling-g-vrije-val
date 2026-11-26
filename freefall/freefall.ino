@@ -13,8 +13,8 @@ unsigned long time2;                       //end time
 int i = 0;                        //counter
 int last;                         //
 
-int detectiepin2 = 8;
-int poweroutput1 = 7;
+int detectiepin2 = 4;
+int poweroutput1 = 8;
 //int poweroutput2 = 6;
 int detectiepin1 = 2; 
 
@@ -35,10 +35,10 @@ void setup() {
 }
 
 void loop() {
-  while(digitalRead(detectiepin2) == 1){}
+  while(digitalRead(detectiepin1) == 1){}
     //Serial.println("check");
     time1 = micros();
-  while(digitalRead(detectiepin1) == 1){}
+  while(digitalRead(detectiepin2) == 1){}
     time2 = micros();
     //Serial.println("check2");
     
