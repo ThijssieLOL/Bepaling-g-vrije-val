@@ -6,7 +6,12 @@
     "python.defaultInterpreterPath": "${userHome}/.venv/Scripts/python.exe",
     "files.associations": { "*.ino": "cpp" },
     "files.exclude": { "**/__pycache__": true, "**/.ipynb_checkpoints": true },
-    "markdown.preview.breaks": false
+    "markdown.preview.breaks": false,
+    "git.autofetch": true,
+    "git.autofetchPeriod": 60,
+    "git.confirmSync": false,
+    "git.enableSmartCommit": true,
+    "git.postCommitCommand": "sync"
   },
   "extensions": {
     "recommendations": [
