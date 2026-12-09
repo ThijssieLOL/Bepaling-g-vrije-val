@@ -17,11 +17,12 @@
 \begin{abstract}
 De valversnelling $g$ is in Delft bekend als $9{,}812$~m/s$^2$, maar het is de vraag hoe nauwkeurig deze waarde met eenvoudige middelen te bepalen is.
 Het doel van dit onderzoek is om $g$ met een onzekerheid van hoogstens $0{,}5$~\% te bepalen met een vallende kogel en twee sensoren, om zo te toetsen of een eenvoudige opstelling deze nauwkeurigheid haalt.
-Daartoe is met een Arduino de valtijd van een stalen kogel tussen twee sensoren gemeten, die registreren wanneer de kogel hun lichtstraal onderbreekt. Dit is gedaan bij vijftien valafstanden tussen $0{,}11$ en $1{,}90$~m.
-Omdat de kogel boven de bovenste sensor wordt losgelaten, is het model $h = v_0 t + \tfrac{1}{2} g t^2$ gefit met zowel de beginsnelheid $v_0$ als $g$ als vrije parameters.
+Daartoe is met een Arduino de valtijd van een stalen kogel tussen twee sensoren gemeten, die registreren wanneer de kogel hun lichtstraal onderbreekt. Dit is gedaan bij vijftien hoogtes van de balk met de bovenste sensor, tussen $0{,}208$ en $2{,}002$~m boven de grond.
+Omdat de kogel boven de bovenste sensor wordt losgelaten, is het model $h = v_0 t + \tfrac{1}{2} g t^2$, met $h$ de afstand tussen de sensoren, gefit met zowel de beginsnelheid $v_0$ als $g$ als vrije parameters.
 Dit levert $g = (9{,}84 \pm 0{,}04)$~m/s$^2$ op, een relatieve onzekerheid van $0{,}4$~\%.
 Deze waarde is niet strijdig met de waarde in Delft en wijkt daar $0{,}3$~\% van af.
-De grootste onzekerheid zit in de twee vaste afstanden die van elke gemeten hoogte worden afgetrokken: een meetfout van $1$~mm hierin verandert $g$ al met ongeveer $0{,}2$~\%.
+De onzekerheid in de afgelezen hoogte is met een residuenanalyse bepaald op $2$~mm, groter dan de afleesfout van $0{,}5$~mm omdat de hoogte met een geodriehoek naast de balk is afgelezen.
+De grootste systematische foutenbron zijn de twee vaste afstanden die van elke gemeten hoogte worden afgetrokken: een meetfout van $1$~mm hierin verandert $g$ al met ongeveer $0{,}2$~\%.
 Een eenvoudige opstelling is dus geschikt om $g$ binnen $0{,}5$~\% te bepalen, mits deze afstanden nauwkeurig worden gemeten.
 \end{abstract}
 
